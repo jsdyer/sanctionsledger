@@ -1,11 +1,88 @@
-<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="application-name" content="{{TITLE}}"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{{DESCRIPTION}}"><title>Canadian Sanctions List and Change History · CoolCode</title><link rel="stylesheet" href="./style.css"><link rel="alternate" type="application/rss+xml" href="./feed.xml" title="Snapshot diary"><script type="module" src="./app.mjs"></script>{{VISIT_COUNTER}}<link rel="canonical" href="https://coolcode.ca/sanctionsledger/">
+<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="application-name" content="{{TITLE}}"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{{DESCRIPTION}}"><title>Canadian Sanctions History and International List Overlap · CoolCode</title><link rel="stylesheet" href="./style.css"><link rel="alternate" type="application/rss+xml" href="./feed.xml" title="Snapshot diary"><link rel="stylesheet" href="./world.css"><script type="module" src="./views.mjs"></script>{{VISIT_COUNTER}}<link rel="canonical" href="https://coolcode.ca/sanctionsledger/">
 </head>
 <body data-tool-id="{{TOOL_ID}}"><a class="skip" href="#explorer">Skip to explorer</a><header><a class="brand" href="https://coolcode.ca/">CoolCode<span>.ca</span></a><nav><a href="#method">Sources &amp; method</a><a href="{{SOURCE_URL}}">Source code</a></nav></header>
-<main><section class="hero"><div><p class="eyebrow" id="eyebrow">PUBLIC DATA / OPEN EVIDENCE</p><h1>Canada’s sanctions-list history</h1><p class="intro" id="intro">Search by name or regime, or compare how a source entry appeared in two saved copies of the list.</p></div><aside class="receipt"><span>FROM THE SAVED RECORDS</span><!-- current-example --><p class="search-link"><a href="#query">Search sanctions entries</a></p></aside></section>
+<main>
+<nav id="views" aria-label="Sanctions Ledger views">
+<a href="./" id="tab-canada" aria-current="page">Canadian records</a>
+<a href="?view=world" id="tab-world">Compare world lists</a>
+</nav>
+<div id="canada"><section class="hero"><div><p class="eyebrow" id="eyebrow">PUBLIC DATA / OPEN EVIDENCE</p><h1>Canada’s sanctions-list history</h1><p class="intro" id="intro">Search by name or regime, or compare how a source entry appeared in two saved copies of the list.</p></div><aside class="receipt"><span>FROM THE SAVED RECORDS</span><!-- current-example --><p class="search-link"><a href="#query">Search sanctions entries</a></p></aside></section>
 <div class="status"><p id="status" role="status">Loading saved public data…</p><p id="coverage"></p></div><div class="notice" id="notices"></div><section class="metrics" id="metrics" aria-label="Dataset overview"></section>
 <section id="explorer"><div class="section-head"><div><p class="eyebrow">EXPLORE THE EVIDENCE</p><h2 id="explorer-title">Follow the record.</h2></div><button id="export" disabled>Download filtered CSV</button></div>
 <div class="controls"><label>Search the saved records<input id="query" type="search" placeholder="Search names, dates or keywords" autocomplete="off"></label><label>Snapshot<select id="snapshot"><option value="current">Latest capture</option></select></label><div id="facets" class="facets"></div><div id="extra-controls" class="facets"></div></div>
 <p id="results" aria-live="polite"></p><div id="analysis" class="analysis"></div><div class="table-wrap"><table><caption id="table-caption">Source records</caption><thead id="head"></thead><tbody id="rows"></tbody></table></div><p id="empty" hidden>No records match these filters. Clear the search or change a filter.</p><div class="pager"><button id="previous">Previous page</button><span id="page"></span><button id="next">Next page</button></div><section id="detail" class="detail" hidden aria-label="Selected source record"></section></section>
 <section class="history"><p class="eyebrow">THE RECORD OVER TIME</p><h2>Snapshot diary</h2><p><span id="archive-count">Saved captures</span> · <span id="archive-date">Archive dates loading</span></p><p>These are changes between our captures. A first capture establishes a baseline; it does not date the underlying events.</p><ol id="history"></ol><a href="./feed.xml">Subscribe to the change feed</a> · <a href="./data/history.json">Download archive index</a><div id="changes"></div></section>
-<section id="method" class="method"><div><p class="eyebrow">READ THE METHOD</p><h2 id="method-title">What the evidence can tell you.</h2><div id="explanation"></div></div><aside><h3>Sources &amp; collection</h3><ul id="sources"></ul><p id="cadence"></p><p>Filters and exports run in your browser. No search terms are sent to the source websites. CoolCode records aggregate page opens without filter values.</p><a href="./data/current.json">Download current dataset</a></aside></section><section class="related"><h2>Keep investigating</h2><div id="related"></div></section></main>
+<section id="method" class="method"><div><p class="eyebrow">READ THE METHOD</p><h2 id="method-title">What the evidence can tell you.</h2><div id="explanation"></div></div><aside><h3>Sources &amp; collection</h3><ul id="sources"></ul><p id="cadence"></p><p>Filters and exports run in your browser. No search terms are sent to the source websites. CoolCode records aggregate page opens without filter values.</p><a href="./data/current.json">Download current dataset</a></aside></section><section class="related"><h2>Keep investigating</h2><div id="related"></div></section></div>
+<section id="world" hidden>
+  <p class="eyebrow">SANCTIONS LEDGER / INTERNATIONAL</p>
+  <h1>How much do two lists overlap?</h1>
+  <p class="intro">Try Canada and the UK, then switch to vessels. How much of each list is shared?</p>
+  <p id="world-status" role="status">Loading the saved comparisons…</p>
+  <div id="world-body" hidden>
+    <div class="compare-controls">
+      <label>First list<select id="left"></select></label>
+      <label>Second list<select id="right"></select></label>
+      <label>Record type<select id="kind"></select></label>
+      <label>Saved edition (UTC)<select id="edition"></select></label>
+    </div>
+    <div class="quick" id="quick">
+      <button type="button" id="swap">Swap lists</button>
+      <button type="button" id="similar">Most overlap</button>
+      <button type="button" id="random">Surprise me</button>
+      <button type="button" id="example">Canada &amp; UK</button>
+    </div>
+    <div class="pair" id="pair">
+      <div id="pair-count" aria-live="polite"></div>
+      <div class="graphic">
+        <div class="partition" id="partition" aria-hidden="true"></div>
+        <div id="breakdown"></div>
+      </div>
+      <div class="caption">
+        <p id="explain"></p>
+        <p>Shared means both sources contributed to the same record. Each source can cover different rules, and references can be indirect. Check the original lists before drawing legal conclusions.</p>
+      </div>
+    </div>
+    <div class="compare-links"><a id="pair-link">Link to this comparison</a>
+      <button type="button" id="world-csv">Download comparison CSV</button>
+      <a href="#world-method">How the counts work</a>
+    </div>
+    <div class="explore">
+      <section class="panel">
+        <h2>What changed?</h2>
+        <label>Track over time<select id="measure">
+          <option value="shared">Shared records</option><option value="a">First list</option>
+          <option value="b">Second list</option><option value="union">Either list, counted once</option>
+        </select></label>
+        <p id="change-summary"></p>
+        <div id="series" aria-label="Select a saved edition"></div>
+        <p>Each bar shows one total and its change since the previous edition. Select a date to see the full comparison. A dash means one of the lists was unavailable. Changes can reflect how records were linked or classified.</p>
+      </section>
+      <section class="panel">
+        <h2>Find another list</h2>
+        <div class="rank-controls">
+          <label>Search country, list or publisher<input type="search" autocomplete="off" id="find-list" placeholder="Try Japan or OFAC"></label>
+          <label>Order by<select id="sort">
+            <option value="similarity">Overlap percentage</option>
+            <option value="shared">Most records in common</option>
+            <option value="b">Largest list</option>
+            <option value="region">Publisher jurisdiction</option>
+          </select></label>
+        </div>
+        <p id="ranking-note"></p>
+        <div id="ranked"></div>
+        <p>Choose a row to replace the second list. The overlap percentage divides shared records by all records in either list, counted once.</p>
+      </section>
+    </div>
+    <section id="world-method">
+      <h2>Sources &amp; method</h2>
+      <div id="publisher-links"></div>
+      <p id="edition-source"></p>
+      <p>CoolCode groups rows in the <a href="https://www.opensanctions.org/datasets/sanctions/">OpenSanctions Consolidated Sanctions collection</a> by the official sources named in the <a href="https://www.opensanctions.org/docs/bulk/csv/">dataset field</a>. The same record can contribute to several sources. Some are compilations of others. The jurisdiction refers to the publisher. It says nothing about a person’s nationality.</p>
+      <p>Each side counts unique records that cite that source within this collection. “First only” and “Second only” refer to the selected pair. An entry can appear in other sources too. These totals can differ from a government list, including the Canadian XML archive. A reference in a dataset is insufficient evidence of any individual’s current legal status.</p>
+      <p>Record types come from the schema column. Organizations include companies, legal entities and public bodies. Other includes types outside the four named groups. If a source has no attributed records in an edition, it is unavailable for comparison. Where both lists are present, zero means no records matched the filter.</p>
+      <p>CoolCode checks daily. The archive begins with weekly samples. After 90 saved days we keep earlier Mondays. All filters run in your browser. The comparison contains aggregate counts only.</p>
+      <p>Adapted from <a href="https://www.opensanctions.org/">OpenSanctions</a> by CoolCode under <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>. <a href="./data/world.json">Download the full comparison data (JSON)</a>.</p>
+    </section>
+  </div>
+</section></main>
 <footer><span>An independent CoolCode project.</span>{{ISSUE_LINK}}<a href="{{SOURCE_URL}}">Repository &amp; setup</a></footer></body></html>

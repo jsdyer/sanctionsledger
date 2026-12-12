@@ -44,6 +44,9 @@ jobs:
         env:
           HC: ${{ secrets.HEALTHCHECKS_PING_URL }}
         run: if [ -n "$HC" ]; then curl -fsS --retry 2 --max-time 15 "$HC/start" >/dev/null || true; fi
+      - name: Collect aggregate international list comparisons
+        if: steps.mode.outputs.collect == 'true'
+        run: python3 scripts/world.py
       - name: Collect public source evidence
         if: steps.mode.outputs.collect == 'true'
         run: python3 scripts/collect.py

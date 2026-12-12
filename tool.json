@@ -1,13 +1,17 @@
 {
   "id": "sanctionsledger",
   "title": "Sanctions Ledger",
-  "description": "Keep a dated record of Canada’s consolidated sanctions entries. Inspect listed identities, regulatory references and changes between captures.",
+  "description": "Search Canada’s sanctions records and compare how much international lists overlap across dates and record types.",
   "category": "disclosures",
   "tags": [
     "sanctionsledger",
     "disclosures",
     "public data",
-    "history"
+    "history",
+    "OpenSanctions",
+    "sanctions list overlap",
+    "international",
+    "Global Affairs Canada"
   ],
   "icon": "history",
   "url": "/sanctionsledger/",
@@ -16,7 +20,7 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "Dated snapshots and changes in Global Affairs Canada’s consolidated sanctions XML.",
+    "detail": "Daily Global Affairs Canada captures and aggregate comparisons of OpenSanctions sources.",
     "cadence": "Daily"
   }
 }

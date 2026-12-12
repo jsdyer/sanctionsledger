@@ -5,7 +5,7 @@ Keep a dated record of Canada’s consolidated sanctions entries. Inspect listed
 Open https://coolcode.ca/sanctionsledger/
 
 <!-- coolcode:guide -->
-Open an entry to inspect its identity fields and linked regulation. The diary reports additions, absences and changed source entries between captures. An absence from the consolidated XML is not by itself proof of legal delisting.
+Open an entry to inspect its identity fields and linked regulation. The diary reports additions, absences and changed source entries between captures. An absence from the consolidated XML is not by itself proof of legal delisting. In Compare world lists, compare Canada with the UK. Switch from all records to vessels, then pick a date or another publisher to see how many records cite both sources.
 <!-- /coolcode:guide -->
 
 The opening comparison uses two saved captures of the same regime, schedule and item. It shows the values of one changed source field and the capture dates. When the latest capture has no suitable comparison, a dated source entry appears instead.
@@ -17,6 +17,16 @@ Global Affairs Canada’s consolidated XML is a reference list and has no force 
 Entries are matched by regime, schedule and item number. Country-Pays is a regime label, not always a geographic country. Identity-field changes within the same slot are labelled source changes rather than assumed legal corrections.
 
 The first capture is a baseline, not thousands of new sanctions. Source listing date, source update date and our capture date have different meanings. Later absence from the file does not itself establish a legal delisting.
+
+## Compare world lists
+
+[Compare world lists](https://coolcode.ca/sanctionsledger/?view=world) compares the source lists behind OpenSanctions records. Search for a jurisdiction, rank the other lists by shared count or overlap percentage, switch record types, select a saved export or download the comparison as a CSV. The link to a comparison stores list codes, record type, chart metric and edition date. Free-text searches stay on the device.
+
+The scheduled collector reads the [public catalogue](https://data.opensanctions.org/datasets/latest/index.json) and the [Consolidated Sanctions CSV](https://data.opensanctions.org/datasets/latest/sanctions/targets.simple.csv), following the [metadata](https://www.opensanctions.org/docs/metadata/) and [CSV](https://www.opensanctions.org/docs/bulk/csv/) documentation. The catalogue supplies a versioned file address and checksum. Run `python3 scripts/world.py` to refresh just this aggregate. It also runs automatically on the existing daily and manual collections. Initial weekly comparisons use the dated historical exports. After the latest 90 daily observations we retain earlier Mondays. Each release includes `data/world.json` with its UTC check time, version identifiers, source metadata, type totals, and sparse pair counts. An unavailable feed keeps its last valid snapshot and original check time.
+
+For each unique consolidated row, we count each official source in its dataset field once and each unordered pair once. There is no fuzzy name matching. Counts reflect attributed records within the consolidated export. Some sources compile other lists. These comparisons cannot establish a legal designation or the effect of a regulation. The charts group records by schema, count records in either source once and divide the shared count by that total. A missing list is not treated as zero. Changes may arise from source revisions or OpenSanctions linking and classification changes. No international identifiers, names or individual listings are saved.
+
+Data adapted by CoolCode from [OpenSanctions](https://www.opensanctions.org/datasets/sanctions/) under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) for non-commercial exploration. This tool uses the free [bulk service](https://www.opensanctions.org/docs/commercial/exemption/). The separately metered hosted API and its key are unused.
 
 ## Collection and archive
 
