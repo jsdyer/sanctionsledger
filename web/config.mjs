@@ -5,7 +5,7 @@ export default {
   "accent": "#775565",
   "tint": "#f0e5ec",
   "method": [
-    "Global Affairs Canada’s consolidated XML is a reference list and has no force of law. The controlling regulations may change before the consolidated source is updated. Follow the linked regulation for legal interpretation.",
+    "Global Affairs Canada’s consolidated list is a reference and has no force of law. The controlling regulations may change before the consolidated source is updated. Follow the linked regulation for legal interpretation.",
     "Entries are matched by regime, schedule and item number. Country-Pays is a regime label, not always a geographic country. Identity-field changes within the same slot are labelled source changes rather than assumed legal corrections.",
     "The first capture is a baseline, not thousands of new sanctions. Source listing date, source update date and our capture date have different meanings. Later absence from the file does not itself establish a legal delisting."
   ],

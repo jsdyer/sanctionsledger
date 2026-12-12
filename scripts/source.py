@@ -2,6 +2,7 @@
 """Verified official source extraction proof. Research only; no repository writes.
 Run --download to retrieve fresh source files, otherwise parse saved fixtures.
 """
+from canadian_format import mapped_records
 import argparse,calendar,collections,csv,hashlib,html,json,re,xml.etree.ElementTree as ET
 from datetime import datetime,timezone,timedelta
 from pathlib import Path
@@ -30,7 +31,7 @@ def sanctions():
  fields={'Country-Pays':'regime','Schedule-Annexe':'schedule','Item-NumeroDarticle':'item','DateOfListing-DateDinscription':'listed_date','LastName-NomDeFamille':'surname','GivenName-Prenom':'given_names','Aliases-Alias':'aliases','EntityOrShip-EntiteOuNavire':'entity_or_ship','DateOfBirthOrShipBuildDate-DateDeNaissanceOuDateDeConstructionDuNavire':'birth_or_build_date','TitleOrShipType-TitreOuTypeDeNavire':'title_or_ship_type','ShipIMONumber-NumeroOMIDuNavire':'imo'}
  rows=[];keys=set()
  regulation_map=json.loads((ROOT/'regulation-map.json').read_text()) if (ROOT/'regulation-map.json').exists() else {}
- for element in ET.parse(ROOT/'sanctions.xml').getroot().findall('record'):
+ for element in mapped_records(ROOT/'sanctions.xml',fields):
   row={fields[k.tag]:clean(k.text) for k in element if k.tag in fields}
   if not row.get('regime') or not row.get('item'):raise ValueError('Missing statutory slot')
   row.setdefault('schedule','');key='|'.join(row[k] for k in ['regime','schedule','item'])

@@ -5,18 +5,20 @@ Keep a dated record of Canada’s consolidated sanctions entries. Inspect listed
 Open https://coolcode.ca/sanctionsledger/
 
 <!-- coolcode:guide -->
-Open an entry to inspect its identity fields and linked regulation. The diary reports additions, absences and changed source entries between captures. An absence from the consolidated XML is not by itself proof of legal delisting. In Compare world lists, compare Canada with the UK. Switch from all records to vessels, then pick a date or another publisher to see how many records cite both sources.
+Open an entry to inspect its identity fields and linked regulation. The diary reports additions, absences and changed source entries between captures. An absence from the consolidated file is not by itself proof of legal delisting. In Compare world lists, compare Canada with the UK. Switch from all records to vessels, then pick a date or another publisher to see how many records cite both sources.
 <!-- /coolcode:guide -->
 
 The opening comparison uses two saved captures of the same regime, schedule and item. It shows the values of one changed source field and the capture dates. When the latest capture has no suitable comparison, a dated source entry appears instead.
 
 ## Sources and interpretation
 
-Global Affairs Canada’s consolidated XML is a reference list and has no force of law. The controlling regulations may change before the consolidated source is updated. Follow the linked regulation for legal interpretation.
+Global Affairs Canada’s consolidated list is a reference and has no force of law. The controlling regulations may change before the consolidated source is updated. Follow the linked regulation for legal interpretation.
 
 Entries are matched by regime, schedule and item number. Country-Pays is a regime label, not always a geographic country. Identity-field changes within the same slot are labelled source changes rather than assumed legal corrections.
 
 The first capture is a baseline, not thousands of new sanctions. Source listing date, source update date and our capture date have different meanings. Later absence from the file does not itself establish a legal delisting.
+
+Global Affairs Canada’s public download with an XML extension can contain either XML records or a spreadsheet with XML mappings. The collector recognizes both formats, reads only the public table and maps its 11 columns to the same fields. No spreadsheet download or manual conversion is needed.
 
 ## Compare world lists
 
