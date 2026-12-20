@@ -8,6 +8,8 @@ Open https://coolcode.ca/sanctionsledger/
 Open an entry to inspect its identity fields and linked regulation. The diary reports additions, absences and changed source entries between captures. An absence from the consolidated file is not by itself proof of legal delisting. In Compare world lists, compare Canada with the UK. Switch from all records to vessels, then pick a date or another publisher to see how many records cite both sources.
 <!-- /coolcode:guide -->
 
+Select a listing year in the chart to filter the Canadian records. Bars count dated entries across the selected snapshot. The table and breakdowns reflect all active filters. Clear filters keeps the chosen snapshot.
+
 The opening comparison uses two saved captures of the same regime, schedule and item. It shows the values of one changed source field and the capture dates. When the latest capture has no suitable comparison, a dated source entry appears instead.
 
 ## Sources and interpretation

@@ -1,6 +1,6 @@
 import config from './config.mjs';
 import {filterRows,counts,csv,textValue,format} from './shared.mjs';
-import {analyse,present} from './model.mjs';
+import {analyse,present,listingYears} from './model.mjs?v=ledger';
 const $=id=>document.getElementById(id),el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
 const link=(label,url)=>{const a=el('a',label);if(/^https:\/\//.test(url)||/^\.\//.test(url))a.href=url;return a;};
 let current,data,history=[],visible=[],page=0,loadVersion=0;const size=40;const state={q:'',facets:{},min:'',max:'',days:'30'};
@@ -10,7 +10,7 @@ for(const p of config.method)$('explanation').append(el('p',p));
 for(const r of config.related)$('related').append(link(r.label,r.url));
 function setOptions(select,values,first){select.replaceChildren();if(first)select.append(new Option(first,''));for(const v of values)select.append(new Option(textValue(v),textValue(v)));}
 function makeControls(){
- $('facets').replaceChildren();for(const f of config.facets){const label=el('label',f.label),select=el('select');select.id='filter-'+f.key;setOptions(select,[...new Set(data.records.flatMap(r=>Array.isArray(r[f.key])?r[f.key]:[r[f.key]??'']))].filter(v=>v!=='').sort((a,b)=>String(a).localeCompare(String(b))),'All '+f.label.toLowerCase());select.value=state.facets[f.key]||'';select.addEventListener('change',()=>{state.facets[f.key]=select.value;page=0;render();});label.append(select);$('facets').append(label);}
+ $('facets').replaceChildren();for(const f of config.facets){const label=el('label',f.label),select=el('select');select.id='filter-'+f.key;setOptions(select,[...new Set(data.records.flatMap(r=>Array.isArray(r[f.key])?r[f.key]:[r[f.key]??'']))].filter(v=>v!=='').sort((a,b)=>String(a).localeCompare(String(b))),{regime:'All regimes',kind:'All entry types',listed_year:'All listing years'}[f.key] || 'All');select.value=state.facets[f.key]||'';select.addEventListener('change',()=>{state.facets[f.key]=select.value;page=0;render();});label.append(select);$('facets').append(label);}
 }
 for(const x of config.controls||[]){const label=el('label',x.label),input=el(x.options?'select':'input');input.id='control-'+x.key;if(x.options){for(const o of x.options)input.append(new Option(o.label,o.value));}else{input.type=x.type||'number';input.min='0';input.placeholder=x.placeholder||'No limit';}input.value=x.default??'';state[x.key]=input.value;input.addEventListener('input',async()=>{state[x.key]=input.value;page=0;if(x.key==='province'||x.key==='version'){state.facets={...(config.defaults||{})};await reloadSelection();}else render();});label.append(input);$('extra-controls').append(label);}
 function panel(spec){const section=el('section',undefined,'panel');section.append(el('h3',spec.title));if(spec.note)section.append(el('p',spec.note));const items=spec.items||[];
@@ -21,9 +21,56 @@ function panel(spec){const section=el('section',undefined,'panel');section.appen
  return section;
 }
 function detail(r){$('detail').hidden=false;$('detail').replaceChildren(el('h3',textValue(r[config.columns[0].key])));const dl=el('dl');for(const [k,v] of Object.entries(r)){if(k.startsWith('_')||v===null)continue;dl.append(el('dt',config.labels?.[k]||k.replaceAll('_',' ')));const dd=el('dd');if(k.includes('url')||k==='source'){dd.append(link('Open original source',String(v)));}else dd.textContent=typeof v==='object'&&!Array.isArray(v)?JSON.stringify(v,null,2):Array.isArray(v)&&typeof v[0]==='object'?JSON.stringify(v,null,2):textValue(v);dl.append(dd);}$('detail').append(dl);if(config.id==='contractpatterns'&&r.group_key){const linked=data.records.filter(x=>x.group_key===r.group_key).sort((a,b)=>(a.reporting_quarter||a.date).localeCompare(b.reporting_quarter||b.date));$('detail').append(el('h3','Potentially related disclosures'),el('p',r.link_status+' · reporting quarter does not necessarily date amendment approval.'));const table=el('table'),head=el('tr');for(const t of ['Reference','Type','Reporting quarter','Original value','Incremental amendment','Reported total'])head.append(el('th',t));table.append(head);for(const x of linked){const tr=el('tr');for(const k of ['reference','kind','reporting_quarter','original_value','amendment_value','reported_contract_value'])tr.append(el('td',textValue(x[k])));table.append(tr);}const wrap=el('div',undefined,'table-wrap');wrap.append(table);$('detail').append(wrap);}$('detail').scrollIntoView({behavior:'smooth',block:'nearest'});}
+let plotted;
+function distribution(){
+  const selected = state.facets.listed_year;
+  if (plotted !== data) {
+    plotted = data;
+    const series = listingYears(data.records);
+    $('distribution').hidden = !series.length;
+    $('years').replaceChildren();
+    $('ticks').replaceChildren();
+    if (!series.length) return;
+    const peak = series.reduce((a,b) => b.value > a.value ? b : a);
+    $('readout').dataset.peak = 'Peak ' + peak.label + ' · ' + peak.value.toLocaleString();
+    series.forEach(({label,value},i) => {
+      const b = el('button');
+      b.type = 'button';
+      b.dataset.year = label;
+      b.disabled = !value;
+      b.title = label + ' · ' + value.toLocaleString() + (value === 1 ? ' entry' : ' entries');
+      b.setAttribute('aria-label', b.title);
+      b.style.setProperty('--height', (100 * value / peak.value) + '%');
+      b.addEventListener('click', () => {
+        const facet = $('filter-listed_year');
+        facet.value = facet.value === label ? '' : label;
+        facet.dispatchEvent(new Event('change'));
+      });
+      $('years').append(b);
+      const last = series.length - 1;
+      const tick = i === 0 || i === last || (i % Math.max(5,Math.ceil(last/4)) === 0 && last-i >= 3);
+      $('ticks').append(el('span', tick ? label : ''));
+    });
+  }
+  const active = [...$('years').children].find(b => b.dataset.year === selected);
+  for (const b of $('years').children) b.setAttribute('aria-pressed', String(b === active));
+  $('readout').textContent = active?.title || $('readout').dataset.peak || '';
+}
+$('reset-filters').addEventListener('click', () => {
+  state.q = $('query').value = '';
+  state.facets = {};
+  page = 0;
+  makeControls();
+  render();
+  $('query').focus();
+});
 function render(){
+ $('query').disabled = false;
+ $('reset-filters').disabled = !state.q && !Object.values(state.facets).some(Boolean);
+ $('detail').hidden = true;
+ distribution();
  const filtered=filterRows(data.records,state);visible=present?present(filtered,state,data):filtered;const output=analyse(filtered,state,data);$('metrics').replaceChildren(...output.metrics.map(m=>{const a=el('article',undefined,'metric');a.append(el('span',m.label),el('strong',format(m.value)),el('small',m.note||''));return a;}));$('analysis').replaceChildren(...output.panels.map(panel));
- $('results').textContent=`${visible.length.toLocaleString()} displayed records · ${filtered.length.toLocaleString()} source records in this selection`;$('head').replaceChildren();const tr=el('tr');for(const c of config.columns)tr.append(el('th',c.label));$('head').append(tr);$('rows').replaceChildren();page=Math.max(0,Math.min(page,Math.ceil(visible.length/size)-1));for(const r of visible.slice(page*size,(page+1)*size)){const row=el('tr');config.columns.forEach((c,i)=>{const td=el('td');if(i===0){const b=el('button',textValue(r[c.key]));b.addEventListener('click',()=>detail(r));td.append(b);}else td.textContent=c.money&&Number.isFinite(r[c.key])?'$'+format(r[c.key],2):c.percent&&Number.isFinite(r[c.key])?format(r[c.key],2)+'%':textValue(r[c.key]);row.append(td);});$('rows').append(row);}
+ $('results').textContent = visible.length.toLocaleString() + (visible.length === 1 ? ' matching entry' : ' matching entries');$('head').replaceChildren();const tr=el('tr');for(const c of config.columns)tr.append(el('th',c.label));$('head').append(tr);$('rows').replaceChildren();page=Math.max(0,Math.min(page,Math.ceil(visible.length/size)-1));for(const r of visible.slice(page*size,(page+1)*size)){const row=el('tr');config.columns.forEach((c,i)=>{const td=el('td');if(i===0){const b=el('button',textValue(r[c.key]));b.addEventListener('click',()=>detail(r));td.append(b);}else td.textContent=c.money&&Number.isFinite(r[c.key])?'$'+format(r[c.key],2):c.percent&&Number.isFinite(r[c.key])?format(r[c.key],2)+'%':textValue(r[c.key]);row.append(td);});$('rows').append(row);}
  $('empty').hidden=Boolean(visible.length);$('previous').disabled=page===0;$('next').disabled=(page+1)*size>=visible.length;$('page').textContent=`Page ${page+1} of ${Math.max(1,Math.ceil(visible.length/size))}`;$('export').disabled=!visible.length;
 }
 async function loadJSON(path){const response=await fetch(path);if(!response.ok)throw new Error('Saved data unavailable');if(path.endsWith('.gz')){const stream=response.body.pipeThrough(new DecompressionStream('gzip'));return JSON.parse(await new Response(stream).text());}return response.json();}

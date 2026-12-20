@@ -11,6 +11,18 @@ with socketserver.TCPServer(('127.0.0.1',0),Handler) as server:
   browser=p.chromium.launch(executable_path=os.getenv("CHROME_BIN"));page=browser.new_page(viewport={'width':1280,'height':900});errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
   page.goto(f'http://127.0.0.1:{server.server_address[1]}/');page.locator('#rows tr').first.wait_for(timeout=60000)
   page.set_viewport_size({'width':390,'height':844})
+  year = page.locator('#years button:not(:disabled)').last
+  year.click()
+  assert page.input_value('#filter-listed_year') == year.get_attribute('data-year')
+  assert year.get_attribute('aria-pressed') == 'true'
+  year.click()
+  assert not page.input_value('#filter-listed_year')
+  page.locator('#filter-listed_year').select_option(index=1)
+  assert page.locator('#years [aria-pressed="true"]').count() == 1
+  page.fill('#query', 'sample')
+  page.click('#reset-filters')
+  assert not page.input_value('#query') and not page.input_value('#filter-listed_year')
+  page.evaluate('scrollTo(0,0)')
   example=page.locator('.receipt summary')
   assert example.bounding_box()['y'] + example.bounding_box()['height'] < 844
   example.click()

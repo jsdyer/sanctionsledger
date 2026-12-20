@@ -1,0 +1,132 @@
+/* Canadian register and international list comparison */
+:root {
+  --ink: #172b3e;
+  --muted: #505c67;
+  --paper: #f6f4ef;
+  --line: #c9c9c2;
+  --gold: #ffbd78;
+}
+body, #world { --accent: #934023; --tint: #f4e7db; }
+header { min-height: 60px; }
+header nav { gap: 1.2rem; font-weight: 600; }
+.brand { font-size: 1.25rem; }
+#views { margin-top: .9rem; border-bottom: 0; }
+#views a { border-radius: 0; padding: .65rem 1.25rem; background: #e5e4de; }
+#views a[aria-current] { box-shadow: inset 0 3px var(--gold); }
+.hero {
+  padding: clamp(1.35rem, 3vw, 2.5rem);
+  grid-template-columns: 1fr minmax(0,.94fr);
+  gap: clamp(1.8rem,4.7vw,4.8rem);
+  color: #fffaf1;
+  background: var(--ink);
+}
+.hero > * { min-width: 0; }
+.eyebrow, .receipt > span, .plot-head span {
+  font: bold .75rem/1.4 ui-monospace, monospace;
+  text-transform: uppercase;
+  letter-spacing: .095em;
+}
+.hero .eyebrow { color: var(--gold); margin: 0 0 .7rem; }
+.hero h1, #world h1 {
+  font: 500 clamp(2.5rem, 4.2vw, 4rem)/1.01 Georgia,serif;
+  letter-spacing: -.035em;
+  margin: 0 0 .8rem;
+  text-wrap: balance;
+}
+.hero .intro { color: #d2deea; max-width: 52ch; font-size: 1rem; line-height: 1.45; }
+.lookup { display: block; margin-top: 1.2rem; font-weight: 650; font-size: .9rem; }
+.lookup input { border: 0; padding: .75rem 1rem; font-weight: 450; }
+input,select { font-size: 1rem; text-overflow: ellipsis; }
+#query, #table-caption, #explorer { scroll-margin-top: 7rem; }
+.plot-head { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .25rem; align-items: baseline; }
+#readout { color: var(--gold); font-variant-numeric: tabular-nums; font-size: .98rem; font-weight: bold; }
+#years, #ticks { display: flex; justify-content: space-between; }
+#years {
+  height: clamp(7rem, 12vw, 11rem);
+  background: repeating-linear-gradient(to bottom, #ffffff29 0 1px, transparent 1px 25%);
+  border-bottom: 1px solid #a7b3bc;
+  margin: .8rem 0 .35rem;
+}
+#years button {
+  flex: 1 1 0; padding: 0; border: none; min-width: 0;
+  background: transparent; display: flex; align-items: end;
+}
+#years button::before { content: ""; width: 78%; margin: 0 auto; height: var(--height); min-height: 2px; background: var(--gold); }
+#years button:disabled::before { display: none; }
+#years button[aria-pressed="true"], #years button:enabled:hover { background: #ffffff22; }
+#years button[aria-pressed="true"]::before { background: #fff; box-shadow: 0 -4px #fff; }
+#years button:focus-visible { outline-color: white; outline-offset: 1px; }
+#ticks span { flex: 1 0 0; min-width: 0; font: .8rem/1.5 ui-monospace,monospace; color: #dce5ee; text-indent: -.45rem; }
+#ticks span:first-child { text-indent: 0; }
+#ticks span:last-child { direction: rtl; text-indent: 0; }
+.plot p { color: #d1dde7; font-size: .85rem; line-height: 1.4; margin: .9rem 0 0; }
+.receipt {
+  display: grid; grid-template-columns: 1fr 1.12fr auto; gap: .25rem 1.8rem;
+  align-items: center; padding: 1rem 1.45rem; transform: none; box-shadow: none;
+  background: #efece3; border: 1px solid #dad6cb; border-top: none;
+}
+.receipt > span { color: var(--accent); }
+.receipt h2 { font-size: 1.24rem; margin: 0; grid-column: 1; }
+.receipt > p:first-of-type { grid-column: 2; grid-row: 1/3; }
+.receipt > details { grid-column: 3; grid-row: 1/3; max-width: 30rem; }
+.receipt > p, .receipt .search-link { margin: 0; font-size: .875rem; line-height: 1.45; }
+.receipt .search-link { grid-column: 1/-1; }
+.receipt summary, .receipt a { color: var(--accent); font-size: .9rem; }
+.section-head { margin: 1.5rem 0 .7rem; }
+.section-head h2 { margin: 0; font-size: 1.8rem; }
+.actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+.actions button { font-size: .875rem; font-weight: 650; padding: .55rem .9rem; }
+#reset-filters { background: transparent; color: var(--ink); }
+#reset-filters:hover:enabled { background: white; }
+.controls { display:grid; grid-template-columns: 1.5fr 1.25fr 1fr 1fr; padding: 1.05rem 1.2rem; gap: .85rem; }
+#facets { display: contents; }
+#extra-controls:empty { display: none; }
+.controls label { min-width: 0; }
+.status { display: flex; gap: .15rem 1rem; flex-wrap: wrap; border: 1px solid var(--line); border-top: none; background: #ebece8; padding: .65rem 1.2rem; }
+.status p { margin: 0; }
+.matches { display: flex; align-items: baseline; justify-content: space-between; gap: .6rem; flex-wrap: wrap; margin: 1.25rem 0 .5rem; }
+.matches a { color: var(--accent); font-weight: bold; }
+#results { font-size: 1.1rem; font-weight: 700; color: var(--ink); margin: 0; }
+.metrics { margin: .75rem 0 1.2rem; font-variant-numeric: tabular-nums; }
+.metric { padding: .8rem; }
+.metric strong { font-size: clamp(1.15rem, 2.3vw, 1.7rem); margin: .2rem 0; }
+.bar-value { color: var(--ink); }
+.bar-track, .bar-fill { height: .58rem; }
+th { background: var(--ink); color: white; }
+tr:hover td { background: #fcf6e9; }
+.pager button:hover:enabled { color: white; }
+#world { border-top: 4px solid var(--ink); padding-top: 1.5rem; }
+#world .compare-controls { background: var(--ink); padding: 1rem; color: #fffaf1; }
+@media (max-width: 975px) {
+  .controls { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .receipt { grid-template-columns: 1fr 1fr; }
+  .receipt > details { grid-column: 2; grid-row: 3; }
+  .receipt .search-link { grid-column: 1; }
+}
+@media (max-width: 800px) {
+  header, main, footer { padding-inline: 14px; }
+  header nav { gap: .7rem; font-size: .79rem; }
+  .brand { font-size: 1.04rem; }
+  #views { margin-top: .5rem; }
+  #views a { flex: 1; padding: .65rem .25rem; font-size: .86rem; line-height: 1.25; }
+  .hero { grid-template-columns: minmax(0,1fr); padding: 1.2rem; gap: 1.2rem; }
+  .hero h1, #world h1 { font-size: clamp(2rem, 8.5vw, 2.6rem); margin-bottom: .5rem; }
+  .hero .eyebrow, .plot-head span { font-size: .68rem; letter-spacing: .05em; }
+  .hero .intro { font-size: .94rem; }
+  .lookup { margin-top: .7rem; }
+  #years { height: 4.4rem; margin: .45rem 0 .2rem; }
+  #readout { font-size: .82rem; }
+  .plot p { margin-top: .3rem; font-size: .8rem; }
+  .receipt { display: block; padding: 1rem 1.2rem; }
+  .receipt h2 { margin: .25rem 0; }
+  .actions button { padding-inline: .65rem; }
+  .controls, .status { padding: .85rem; }
+  .metric, .metric:first-child { padding: .7rem .4rem; }
+  .pager { gap: .35rem; flex-wrap: wrap; }
+  .pager button { padding: .5rem; font-size: .85rem; }
+  .panel { padding: .85rem; }
+}
+@media (max-width: 560px) {
+  header { flex-wrap: wrap; gap: .5rem; padding-block: .5rem; }
+  .controls { grid-template-columns: minmax(0,1fr); }
+}

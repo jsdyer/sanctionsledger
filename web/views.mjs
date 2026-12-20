@@ -18,7 +18,7 @@ async function activate() {
   document.querySelector('.skip').href=world?'#left':'#explorer';
   selected=world;
   if(!world){
-    await import('./app.mjs');
+    await import('./app.mjs?v=ledger');
     return;
   }
   try{
